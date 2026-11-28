@@ -390,7 +390,7 @@ export default function PhotoSlider({ photos }: { photos: ShowcasePhoto[] }) {
         <span className="font-mono text-[10px] text-white/70">{index + 1} / {photos.length}</span>
       </div>
 
-      <div className="mx-auto mt-5 min-h-[220px] max-w-6xl px-5 sm:min-h-[120px]">
+      <div className="mx-auto mt-5 min-h-[140px] max-w-2xl px-5 text-center sm:min-h-[110px]">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activePhoto.title}
@@ -398,29 +398,11 @@ export default function PhotoSlider({ photos }: { photos: ShowcasePhoto[] }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="grid min-h-[200px] grid-cols-1 items-start gap-5 text-center sm:grid-cols-2 sm:gap-6 lg:min-h-[88px] lg:grid-cols-3 lg:gap-8"
+            className="mx-auto flex flex-col items-center"
           >
-            <div>
-              <h3 className="text-base font-semibold text-white">{activePhoto.title}</h3>
-              {(activePhoto.location || activePhoto.takenAt) && (
-                <p className="mt-1 text-[12px] leading-5 text-[#8a8a8a]">
-                  {[activePhoto.location, activePhoto.takenAt].filter(Boolean).join(" · ")}
-                </p>
-              )}
-            </div>
-            {(activePhoto.camera || activePhoto.takenAt) && (
-              <div>
-                <h3 className="text-base font-semibold text-white">Kamera</h3>
-                <p className="mt-1 text-[12px] leading-5 text-[#8a8a8a]">
-                  {[activePhoto.camera, activePhoto.takenAt].filter(Boolean).join(" · ")}
-                </p>
-              </div>
-            )}
+            <h3 className="text-lg font-semibold text-white">{activePhoto.title}</h3>
             {activePhoto.meaning && (
-              <div>
-                <h3 className="text-base font-semibold text-white">Makna</h3>
-                <p className="mt-1 line-clamp-2 text-[12px] leading-5 text-[#8a8a8a]">{activePhoto.meaning}</p>
-              </div>
+              <p className="mt-2 text-[13px] leading-6 text-[#8a8a8a]">{activePhoto.meaning}</p>
             )}
           </motion.div>
         </AnimatePresence>

@@ -12,8 +12,10 @@ export type ToolGroup = {
 
 // ▼▼▼ SALIN DARI SINI (1 tool = 1 blok) ▼▼▼
 // { name: "Nama Tool", icon: "SiNamaIkon", note: "Dipakai untuk apa (1 kalimat)" },
+// // Tool tampil sebagai ikon putih + nama kecil di strip "Tech Stack" yang berjalan otomatis.
 // // icon = nama ikon dari react-icons/si (contoh "SiFigma"), atau "Brush" untuk ikon kuas bawaan
-// // image (opsional) = file logo sendiri di /public/images/tools/ (menggantikan icon)
+// // image (opsional) = file logo sendiri di /public/images/tools/ (menggantikan icon, otomatis diputihkan)
+// // note = teks tooltip yang muncul saat ikon di-hover di desktop
 // ▲▼▲ SAMPAI DI SINI ▲▲▲
 // ╔══════════════════════════════════════════════╗
 // ║ ⬇⬇ TEMPEL TOOL BARU TEPAT DI BAWAH INI ⬇⬇  ║

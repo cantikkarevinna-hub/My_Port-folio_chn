@@ -36,7 +36,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="order-3 w-full md:col-span-2">
+      <div className="order-3 w-full min-w-0 md:col-span-2">
         <Toolbox />
       </div>
     </div>

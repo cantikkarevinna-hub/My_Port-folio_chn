@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
@@ -9,9 +9,32 @@ import type { WorkPage } from "@/lib/portfolio-types";
 
 export default function ModalCarousel({ pages, title, index, onChange, onZoom, laptopMockup = false }: { pages: WorkPage[]; title: string; index: number; onChange: (index: number) => void; onZoom?: () => void; laptopMockup?: boolean }) {
   const pointerStartX = useRef<number | null>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [stripOverflow, setStripOverflow] = useState({ start: false, end: false });
   const reducedMotion = useReducedMotion();
   const page = pages[index];
   const move = (delta: number) => onChange((index + delta + pages.length) % pages.length);
+
+  const syncStripOverflow = () => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const start = strip.scrollLeft > 4;
+    const end = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4;
+    setStripOverflow((current) => (current.start === start && current.end === end ? current : { start, end }));
+  };
+
+  useEffect(() => {
+    syncStripOverflow();
+    const strip = stripRef.current;
+    if (!strip) return;
+    const observer = new ResizeObserver(syncStripOverflow);
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, [pages.length]);
+
+  const scrollStrip = (delta: number) => {
+    stripRef.current?.scrollBy({ left: delta, behavior: reducedMotion ? "auto" : "smooth" });
+  };
 
   return (
     <div className="min-w-0">
@@ -77,7 +100,7 @@ export default function ModalCarousel({ pages, title, index, onChange, onZoom, l
               draggable={false}
             />
             {pages.length > 1 && (
-              <div className="pointer-events-none absolute inset-x-[11%] top-[34%] z-20 flex justify-between">
+              <div className="pointer-events-none absolute -inset-x-4 top-[34%] z-20 flex justify-between sm:-inset-x-8">
                 <button type="button" onClick={() => move(-1)} aria-label="Halaman sebelumnya" className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/65 text-white shadow-lg sm:h-9 sm:w-9">
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -133,19 +156,45 @@ export default function ModalCarousel({ pages, title, index, onChange, onZoom, l
         <span>{index + 1} / {pages.length}</span>
       </div>
       {pages.length > 1 && (
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
-          {pages.map((item, pageIndex) => (
+        <div className="relative mt-3">
+          <div
+            ref={stripRef}
+            onScroll={syncStripOverflow}
+            className="flex gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {pages.map((item, pageIndex) => (
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => onChange(pageIndex)}
+                aria-label={`Buka ${item.title}`}
+                aria-current={pageIndex === index}
+                className={`w-20 shrink-0 overflow-hidden rounded-lg border ${pageIndex === index ? "border-white/60" : "border-white/10 opacity-60 hover:opacity-100"}`}
+              >
+                <ImagePlaceholder src={item.src} alt="" title={`${pageIndex + 1}`} aspectRatio="16 / 9" rounded="rounded-none" />
+              </button>
+            ))}
+          </div>
+          {stripOverflow.start && (
             <button
-              key={item.title}
               type="button"
-              onClick={() => onChange(pageIndex)}
-              aria-label={`Buka ${item.title}`}
-              aria-current={pageIndex === index}
-              className={`w-20 shrink-0 overflow-hidden rounded-lg border ${pageIndex === index ? "border-white/60" : "border-white/10 opacity-60 hover:opacity-100"}`}
+              onClick={() => scrollStrip(-160)}
+              aria-label="Geser daftar slide ke kiri"
+              className="absolute left-0 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#111]/90 text-white/80 hover:text-white"
             >
-              <ImagePlaceholder src={item.src} alt="" title={`${pageIndex + 1}`} aspectRatio="16 / 9" rounded="rounded-none" />
+              <ChevronLeft className="h-4 w-4" />
             </button>
-          ))}
+          )}
+          {stripOverflow.end && (
+            <button
+              type="button"
+              onClick={() => scrollStrip(160)}
+              aria-label="Geser daftar slide ke kanan"
+              className="absolute right-0 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#111]/90 text-white/80 hover:text-white"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          )}
         </div>
       )}
     </div>

@@ -176,6 +176,8 @@ export default function WorkModal({
                 laptopMockup={laptopMockup}
                 onZoom={workItem.category === "logo" || workItem.category === "poster" ? () => setZoomed(true) : undefined}
               />
+              {workItem.tools?.length ? <div className="mt-4"><h3 className="text-xs uppercase tracking-wider text-[#777]">Tools</h3><div className="mt-2 flex flex-wrap gap-2">{workItem.tools.map((tool) => <span key={tool} className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#bbb]">{tool}</span>)}</div></div> : null}
+              {workItem.tags?.length ? <div className="mt-4"><h3 className="text-xs uppercase tracking-wider text-[#777]">Tags</h3><div className="mt-2 flex flex-wrap gap-2">{workItem.tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-[#aaa]">{tag}</span>)}</div></div> : null}
             </div>
             <div className="border-t border-white/8 p-5 lg:border-l lg:border-t-0">
               <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#888]">{workItem.year} · {workItem.category}</div>
@@ -187,8 +189,6 @@ export default function WorkModal({
                   <p className="mt-2 text-sm text-[#bbb]">{workItem.team.name} <span className="text-[#777]">· {workItem.team.role}</span></p>
                 </div>
               ) : null}
-              {workItem.tools?.length ? <div className="mt-5"><h3 className="text-xs uppercase tracking-wider text-[#777]">Tools</h3><div className="mt-2 flex flex-wrap gap-2">{workItem.tools.map((tool) => <span key={tool} className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#bbb]">{tool}</span>)}</div></div> : null}
-              {workItem.tags?.length ? <div className="mt-4"><h3 className="text-xs uppercase tracking-wider text-[#777]">Tags</h3><div className="mt-2 flex flex-wrap gap-2">{workItem.tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-[#aaa]">{tag}</span>)}</div></div> : null}
               <div className="mt-6 flex flex-wrap gap-2">
                 {workItem.liveUrl ? <a href={workItem.liveUrl} target="_blank" rel="noreferrer" className="flex min-h-11 items-center rounded-[10px] bg-white px-4 py-2.5 text-sm font-medium text-black sm:min-h-0">Live Demo ↗</a> : <button disabled className="min-h-11 cursor-not-allowed rounded-[10px] border border-white/10 px-4 py-2.5 text-sm text-[#777] sm:min-h-0">No Link</button>}
                 {workItem.repoUrl ? <a href={workItem.repoUrl} target="_blank" rel="noreferrer" className="flex min-h-11 items-center rounded-[10px] border border-white/12 px-4 py-2.5 text-sm text-white sm:min-h-0">Source ↗</a> : <button disabled className="min-h-11 cursor-not-allowed rounded-[10px] border border-white/10 px-4 py-2.5 text-sm text-[#777] sm:min-h-0">No Source</button>}
