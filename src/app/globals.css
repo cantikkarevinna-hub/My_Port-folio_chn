@@ -29,17 +29,6 @@ body {
   font-family: var(--font-inter), Arial, sans-serif;
   min-height: 100dvh;
   overflow-x: clip;
-  background-image: radial-gradient(circle at top, rgba(255,255,255,0.06), transparent 40%), linear-gradient(transparent 0, rgba(255,255,255,0.01) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-  background-size: cover, 40px 40px, 40px 40px;
-  background-position: center, center, center;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at center, transparent 55%, rgba(0,0,0,0.45) 100%);
 }
 
 .font-display {
@@ -66,13 +55,195 @@ button, input, textarea {
   overflow: hidden;
 }
 
-.page-grid {
+.site-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.site-light-leaks {
+  position: absolute;
+  inset: -10%;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.site-light-leak {
+  position: absolute;
+  display: block;
+  width: min(58vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: site-light-leak-drift 40s ease-in-out infinite alternate;
+}
+
+.site-light-leak--red {
+  top: -30%;
+  right: -14%;
+  background: radial-gradient(circle, rgba(239, 35, 60, 0.14), transparent 68%);
+}
+
+.site-light-leak--white {
+  bottom: -34%;
+  left: -20%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05), transparent 68%);
+  animation-direction: alternate-reverse;
+}
+
+.site-contours {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 1;
+  translate: 0 var(--site-parallax-y, 0px);
+}
+
+.site-contours__drift {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: site-contour-drift 90s ease-in-out infinite alternate;
+}
+
+.site-contours__line {
+  fill: none;
+  stroke: rgba(200, 205, 212, 0.06);
+  stroke-width: 1;
+}
+
+.site-contours__line--accent {
+  stroke: rgba(239, 35, 60, 0.22);
+}
+
+.site-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+
+.site-peak-rings {
+  overflow: visible;
+}
+
+.site-peak-rings__orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: site-peak-rotation 240s linear infinite;
+}
+
+.site-viewfinder {
+  position: fixed;
+  z-index: 30;
+  inset: 16px;
   pointer-events: none;
-  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(circle at center, black, transparent 92%);
+}
+
+.site-viewfinder__corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  opacity: 0.7;
+}
+
+.site-viewfinder__corner--tl {
+  top: 0;
+  left: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.site-viewfinder__corner--tr {
+  top: 0;
+  right: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.site-viewfinder__corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.site-viewfinder__corner--br {
+  right: 0;
+  bottom: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.site-viewfinder__readout {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: var(--font-space-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-align: right;
+}
+
+@keyframes site-contour-drift {
+  from {
+    transform: scale(1.04) translate(-1.5%, 0.6%);
+  }
+  to {
+    transform: scale(1.04) translate(1.5%, -0.6%);
+  }
+}
+
+@keyframes site-peak-rotation {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes site-light-leak-drift {
+  from {
+    transform: translate3d(-3%, 2%, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.04);
+  }
+}
+
+@media (max-width: 767px) {
+  .site-viewfinder {
+    display: none;
+  }
+
+  .site-contours {
+    --site-parallax-y: 0px !important;
+  }
+
+  .site-contours__line--mobile-hidden {
+    display: none;
+  }
+
+  .site-peak-rings__orbit {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-contours {
+    --site-parallax-y: 0px !important;
+  }
+
+  .site-contours__drift,
+  .site-peak-rings__orbit,
+  .site-light-leak {
+    animation: none;
+  }
 }
 
 .pinned-comment-card {

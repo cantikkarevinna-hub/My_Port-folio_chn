@@ -171,7 +171,8 @@ function Plate({
       envMapIntensity: 1.2,
       iridescence: 0.3,
       iridescenceIOR: 1.4,
-      iridescenceThicknessRange: [120, 420],
+      iridescenceThicknessMinimum: 120,
+      iridescenceThicknessMaximum: 420,
     }),
     [brushed],
   );

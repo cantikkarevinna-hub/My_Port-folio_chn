@@ -17,8 +17,7 @@ export default async function PortfolioDetailPage({
   if (!item) notFound();
 
   return (
-    <main className="relative z-10 min-h-screen bg-[#0d0d0d] text-white">
-      <div className="page-grid" aria-hidden="true" />
+    <main className="relative z-10 min-h-screen text-white">
       <ProjectDetail item={item} />
     </main>
   );

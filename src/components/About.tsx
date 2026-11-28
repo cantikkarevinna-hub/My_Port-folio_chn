@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, FileDown } from "lucide-react";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
+import Toolbox from "@/components/Toolbox";
 import { profileContent } from "@/data/content";
 
 export default function About() {
@@ -9,14 +10,6 @@ export default function About() {
     <div className="grid grid-cols-1 items-center gap-7 py-8 md:grid-cols-[1.15fr_0.85fr] md:gap-10">
       <div className="order-2 md:order-1">
         <div className="font-display text-xl tracking-[-0.06em] text-white md:text-lg">About Me</div>
-        <h2 className="mt-4 w-max max-w-full font-display text-[clamp(2rem,9vw,4.2rem)] font-bold uppercase leading-[0.88] tracking-[-0.055em] md:text-[clamp(2.2rem,.6vw,4.2rem)]">
-          <span className="block bg-gradient-to-r from-[#e6e6e6] via-[#bdbdbd] to-[#737373] bg-clip-text text-transparent">
-            {profileContent.name.split("\n")[0]}
-          </span>
-          <span className="block bg-gradient-to-r from-[#e6e6e6] via-[#bdbdbd] to-[#737373] bg-clip-text text-transparent">
-            {profileContent.name.split("\n").slice(1).join("\n")}
-          </span>
-        </h2>
         {profileContent.aboutParagraphs.map((paragraph) => (
           <p key={paragraph} className="mt-4 max-w-xl text-base leading-7 text-[#8a8a8a]">{paragraph}</p>
         ))}
@@ -41,6 +34,10 @@ export default function About() {
             <ImagePlaceholder src={profileContent.aboutPortrait} alt="Chantikka portrait profile" title="about-portrait.jpg · 1:1" aspectRatio="1 / 1" className="h-full w-full rounded-full grayscale-[1] contrast-125" />
           </div>
         </div>
+      </div>
+
+      <div className="order-3 w-full md:col-span-2">
+        <Toolbox />
       </div>
     </div>
   );

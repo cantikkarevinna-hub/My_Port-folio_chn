@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, Space_Mono, Syne } from "next/font/google";
+import SiteBackground from "@/components/SiteBackground";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -32,7 +33,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id" className={`${inter.variable} ${syne.variable} ${spaceMono.variable} ${cormorant.variable}`}>
-      <body>{children}</body>
+      <body>
+        <SiteBackground />
+        {children}
+      </body>
     </html>
   );
 }

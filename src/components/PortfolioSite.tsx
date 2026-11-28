@@ -13,8 +13,7 @@ import type { ShowcaseData } from "@/lib/portfolio-types";
 
 export default function PortfolioSite({ showcaseData }: { showcaseData: ShowcaseData }) {
   return (
-    <div className="min-h-[100dvh] bg-[#0d0d0d] text-white">
-      <div className="page-grid" aria-hidden="true" />
+    <div className="relative z-[1] min-h-[100dvh] text-white">
       <IntroScreen />
       <Navbar />
       <main className="relative z-10 mx-auto max-w-6xl px-5 pb-12 md:px-8">

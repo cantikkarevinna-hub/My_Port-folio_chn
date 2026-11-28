@@ -5,6 +5,7 @@ import { FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import type { IconType } from "react-icons";
 import { heroWords, profileContent, socialLinks } from "@/data/content";
 import IdCard from "@/components/IdCard";
+import { HeroPeakRings } from "@/components/SiteBackground";
 
 const socialIcons: Record<string, IconType> = {
   Instagram: FaInstagram,
@@ -108,6 +109,7 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 mt-4 flex min-w-0 justify-center py-2 md:mt-0 md:py-0">
+        <HeroPeakRings />
         <IdCard />
       </div>
     </div>

@@ -55,6 +55,7 @@ export default function WorkModal({
   const writing = workItem?.category === "writing";
   const photoCount = photos.length;
   const writingCount = writingWorks.length;
+  const laptopMockup = workItem?.slug === "nekakultur";
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -115,7 +116,7 @@ export default function WorkModal({
         initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: reducedMotion ? 1 : 0.98 }}
-        className="relative flex h-[100dvh] max-h-[100dvh] w-full flex-col overflow-hidden border-x-0 border-y border-white/10 bg-[#181818] shadow-2xl sm:h-auto sm:max-h-[80vh] sm:w-[min(92vw,1040px)] sm:rounded-[24px] sm:border lg:w-[min(84vw,1040px)]"
+        className={`relative flex h-[100dvh] max-h-[100dvh] w-full flex-col overflow-hidden border-x-0 border-y border-white/10 bg-[#181818] shadow-2xl sm:h-auto sm:rounded-[24px] sm:border ${laptopMockup ? "sm:max-h-[72vh] sm:w-[min(84vw,920px)] lg:w-[min(76vw,920px)]" : "sm:max-h-[80vh] sm:w-[min(92vw,1040px)] lg:w-[min(84vw,1040px)]"}`}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-white/8 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] sm:px-5 sm:py-3 sm:pt-3">
           <p className="truncate pr-4 text-sm font-medium text-white">{title}</p>
@@ -166,12 +167,13 @@ export default function WorkModal({
           </div>
         ) : workItem ? (
           <div className="grid min-h-0 flex-1 overflow-y-auto pb-[calc(env(safe-area-inset-bottom)+1rem)] sm:pb-0 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,.7fr)]">
-            <div className="p-4 sm:p-6">
+            <div className={laptopMockup ? "min-w-0 p-4 sm:p-6" : "p-4 sm:p-6"}>
               <ModalCarousel
                 pages={placeholderPages(workItem)}
                 title={workItem.title}
                 index={pageIndex}
                 onChange={setPageIndex}
+                laptopMockup={laptopMockup}
                 onZoom={workItem.category === "logo" || workItem.category === "poster" ? () => setZoomed(true) : undefined}
               />
             </div>
